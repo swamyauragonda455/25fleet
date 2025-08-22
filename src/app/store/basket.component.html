@@ -1,0 +1,158 @@
+<div>
+  <h2 class="text-center">Booking details</h2>
+</div>
+<div
+  *ngIf="bookingMessage"
+  class="alert alert-success alert-dismissible fade show mt-2"
+  role="alert"
+>
+  {{ bookingMessage }}
+  <button
+    type="button"
+    class="btn-close"
+    aria-label="Close"
+    (click)="onAlertClose()"
+  ></button>
+</div>
+
+<div
+  *ngIf="errorMessage"
+  class="alert alert-danger alert-dismissible fade show mt-2"
+  role="alert"
+>
+  {{ errorMessage }}
+  <button
+    type="button"
+    class="btn-close"
+    aria-label="Close"
+    (click)="(errorMessage == undefined)"
+  ></button>
+</div>
+<form
+  #basketForm="ngForm"
+  (ngSubmit)="submitBasket(basketForm)"
+  class="container mt-4"
+>
+  <div class="mb-3">
+    <label for="name" class="form-label">Name</label>
+    <input
+      type="text"
+      id="driverName"
+      name="driverName"
+      class="form-control"
+      [(ngModel)]="basket.driverName"
+      required
+      minlength="3"
+      #name="ngModel"
+      [ngClass]="{
+        'is-invalid': name.invalid && name.touched,
+        'is-valid': name.valid && name.touched
+      }"
+    />
+    <div *ngIf="name.invalid && name.touched" class="invalid-feedback ps-2">
+      Name is required (min 3 characters)
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="phonenumber" class="form-label">Phone Number</label>
+    <input
+      type="text"
+      id="driverPhone"
+      name="driverPhone"
+      class="form-control"
+      [(ngModel)]="basket.driverPhone"
+      required
+      pattern="^[0-9]{10}$"
+      #phonenumber="ngModel"
+      [ngClass]="{
+        'is-invalid': phonenumber.invalid && phonenumber.touched,
+        'is-valid': phonenumber.valid && phonenumber.touched
+      }"
+    />
+    <div
+      *ngIf="phonenumber.invalid && phonenumber.touched"
+      class="invalid-feedback ps-2"
+    >
+      Please enter a valid 10-digit phone number
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="source" class="form-label">Source</label>
+    <input
+      type="text"
+      id="source"
+      name="source"
+      class="form-control"
+      [(ngModel)]="basket.src"
+      required
+      minlength="5"
+      #src="ngModel"
+      [ngClass]="{
+        'is-invalid': src.invalid && src.touched,
+        'is-valid': src.valid && src.touched
+      }"
+    />
+    <div *ngIf="src.invalid && src.touched" class="invalid-feedback ps-2">
+      Source is required (min 5 characters)
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="destination" class="form-label">Destination</label>
+    <input
+      type="text"
+      id="destination"
+      name="destination"
+      class="form-control"
+      [(ngModel)]="basket.dest"
+      required
+      minlength="5"
+      #dest="ngModel"
+      [ngClass]="{
+        'is-invalid': dest.invalid && dest.touched,
+        'is-valid': dest.valid && dest.touched
+      }"
+    />
+    <div *ngIf="dest.invalid && dest.touched" class="invalid-feedback ps-2">
+      Destination is required (min 5 characters)
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="date" class="form-label">Date</label>
+    <input
+      type="date"
+      id="date"
+      name="date"
+      class="form-control"
+      [(ngModel)]="basket.date"
+      required
+    />
+  </div>
+  <div class="mb-3">
+    <label for="purpose" class="form-label">Purpose</label>
+    <input
+      type="text"
+      id="purpose"
+      name="purpose"
+      class="form-control"
+      [(ngModel)]="basket.purpose"
+      required
+      minlength="5"
+      #purpose="ngModel"
+      [ngClass]="{
+        'is-invalid': purpose.invalid && purpose.touched,
+        'is-valid': purpose.valid && purpose.touched
+      }"
+    />
+    <div
+      *ngIf="purpose.invalid && purpose.touched"
+      class="invalid-feedback ps-2"
+    >
+      purpose is required (min 5 characters)
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary m-2">Submit</button>
+  <button type="submit" class="btn btn-primary" routerLink="/vehicle">
+    Go-back
+  </button>
+</form>
