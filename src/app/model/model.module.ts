@@ -1,3 +1,4 @@
+import { ConnectionService } from './connection.service';
 import { NgModule } from '@angular/core';
 import { RestDataSource } from './rest.datasource';
 import { VehicleRepository } from './vehicle.repository';
@@ -17,6 +18,7 @@ import { BookingRepository } from './booking.repository';
     AuthServices,
     UserRepository,
     BookingRepository,
+    ConnectionService,
   ],
 })
 export class ModelModule {}

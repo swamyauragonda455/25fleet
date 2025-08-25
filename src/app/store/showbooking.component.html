@@ -1,0 +1,28 @@
+<div class="text-center text-white bg-dark p-3">
+  <h4>Booking Details</h4>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-9 m-3">
+    <table class="table table-bordered table-striped table-dark">
+      <thead class="thead-light text-dark bg-white">
+        <tr>
+          <th>Vehicle No</th>
+          <th>Category</th>
+          <th>Date</th>
+          <th>Booking Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of getBooking()">
+          <ng-container *ngFor="let v of p.order_vehicle">
+            <td>{{ v.vehicleNo }}</td>
+            <td>{{ v.category }}</td>
+          </ng-container>
+          <td>{{ p.date | date : "mediumDate" }}</td>
+          <td>{{ p.BookingStatus ? "Confirmed" : "Pending" }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

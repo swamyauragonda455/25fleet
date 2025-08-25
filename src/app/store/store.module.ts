@@ -8,6 +8,9 @@ import { FormsModule } from '@angular/forms';
 import { SignUpComponent } from './signup.component';
 import { SignInComponent } from './signin.component';
 import { BasketComponent } from './basket.component';
+import { ProfileComponent } from './profile.component';
+import { ShowBookingComponent } from './showbooking.component';
+import { updateUserComponent } from './updateuser.component';
 
 @NgModule({
   imports: [BrowserModule, ModelModule, RouterModule, FormsModule],
@@ -17,6 +20,9 @@ import { BasketComponent } from './basket.component';
     SignUpComponent,
     SignInComponent,
     BasketComponent,
+    ProfileComponent,
+    ShowBookingComponent,
+    updateUserComponent,
   ],
   declarations: [
     VehiclesComponent,
@@ -24,6 +30,9 @@ import { BasketComponent } from './basket.component';
     SignUpComponent,
     SignInComponent,
     BasketComponent,
+    ProfileComponent,
+    ShowBookingComponent,
+    updateUserComponent,
   ],
 })
 export class StoreModule {}

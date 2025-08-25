@@ -16,7 +16,9 @@ export class RestDataSource {
   auth_token?: string;
   // baseUrl_m?: string = 'http://localhost:4301/';
   constructor(private http: HttpClient) {
-    this.baseUrl = `${PROTOCOL}://${location.hostname}:${PORT}/`;
+    /* this.baseUrl = `${PROTOCOL}://${location.hostname}:${PORT}/`; */
+    this.baseUrl = '/api/';
+
     // this.baseUrl_m = `${PROTOCOL}://${location.hostname}:${PORT_M}/`;
   }
   getVehicles(): Observable<Vehicle[]> {

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { BookingRepository } from '../model/booking.repository';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'show-bookings',

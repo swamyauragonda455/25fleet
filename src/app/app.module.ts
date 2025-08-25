@@ -1,4 +1,7 @@
-import { NgModule } from '@angular/core';
+import { updateUserComponent } from './store/updateuser.component';
+import { ShowBookingComponent } from './store/showbooking.component';
+import { ProfileComponent } from './store/profile.component';
+import { NgModule, isDevMode } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppComponent } from './app.component';
@@ -14,17 +17,18 @@ import { StoreFirstGaurd } from './storefirstguard';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 
 import { HttpInterceptorService } from './interceptor/httpinterceptor-service';
-import { ProfileComponent } from './user/profile.component';
-import { UserModule } from './user/user.module';
-import { ShowBookingComponent } from './user/showbooking.component';
-import { updateUserComponent } from './user/updateuser.component';
+// import { ProfileComponent } from './user/profile.component';
+// import { UserModule } from './user/user.module';
+// import { ShowBookingComponent } from './user/showbooking.component';
+// import { updateUserComponent } from './user/updateuser.component';
+import { ServiceWorkerModule } from '@angular/service-worker';
 
 @NgModule({
   declarations: [AppComponent],
   imports: [
     BrowserModule,
     StoreModule,
-    UserModule,
+
     RouterModule.forRoot([
       { path: 'intro', component: IntroComponent },
       {
@@ -62,6 +66,12 @@ import { updateUserComponent } from './user/updateuser.component';
       },
       { path: '**', redirectTo: '/intro' },
     ]),
+    ServiceWorkerModule.register('ngsw-worker.js', {
+      enabled: !isDevMode(),
+      // Register the ServiceWorker as soon as the application is stable
+      // or after 30 seconds (whichever comes first).
+      registrationStrategy: 'registerWhenStable:30000',
+    }),
   ],
   providers: [
     StoreFirstGaurd,

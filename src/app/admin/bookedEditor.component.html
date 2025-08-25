@@ -1,91 +1,79 @@
-<div
-  class="bg-primary p-2 text-white"
-  [class.bg-warning]="editing"
-  [class.text-dark]="editing"
->
-  <h5>{{ editing ? "Edit" : "Create" }} Vehicle</h5>
+<!---->
+<div class="bg-dark rounded text-white p-1 m-3">
+  <h2 class="text-center">{{ editing ? "Edit" : "Create" }} Vehicle</h2>
 </div>
-<form novalidate #form="ngForm" (ngSubmit)="save(form)">
-  <!-- <div class="form-group">
-    <label for="status">vehicle Id</label>
-    <input
-      type="text"
-      class="form-control"
-      id="vehicle id"
-      name="vehicle id"
-      [(ngModel)]="vehicle.id"
-    />
-  </div> -->
-  <div class="form-group">
-    <label for="status">vehicle no</label>
-    <input
-      type="text"
-      class="form-control"
-      id="vehicle no"
-      name="vehicle no"
-      [(ngModel)]="vehicle.vehicleNo"
-    />
-  </div>
-  <div class="form-group">
-    <label for="status">Status</label>
-    <input
-      type="text"
-      class="form-control"
-      id="status"
-      name="status"
-      [(ngModel)]="vehicle.status"
-    />
-  </div>
-
-  <div class="form-group">
-    <label for="model">Model</label>
-    <input
-      type="text"
-      class="form-control"
-      id="model"
-      name="model"
-      [(ngModel)]="vehicle.model"
-    />
-  </div>
-
-  <div class="form-group">
-    <label for="seater">Seater</label>
-    <input
-      type="number"
-      class="form-control"
-      id="seater"
-      name="seater"
-      [(ngModel)]="vehicle.seater"
-    />
-  </div>
-
-  <div class="form-group">
-    <label for="category">Category</label>
-    <textarea
-      class="form-control"
-      id="category"
-      name="category"
-      [(ngModel)]="vehicle.category"
-    ></textarea>
-  </div>
-
-  <button type="submit" class="btn btn-primary" [class.btn-warning]="editing">
-    {{ editing ? "Save" : "Create" }}
-  </button>
-  <button
-    type="reset"
-    class="btn btn-secondary"
-    routerLink="/admin/main/vehicles"
+<div class="d-flex justify-content-center">
+  <form
+    novalidate
+    #form="ngForm"
+    (ngSubmit)="save(form)"
+    class="container m-4 bg-dark rounded col-4"
   >
-    Cancel
-  </button>
-</form>
+    <div class="mb-3 text-white p-3 col-12">
+      <label for="status" class="form-label">VehicleNo</label>
+      <input
+        type="text"
+        id="vehicleNo"
+        name="vehicleNo"
+        class="form-control bg-light text-dark"
+        [(ngModel)]="vehicle.vehicleNo"
+        required
+      />
+    </div>
+    <div class="mb-3 text-white p-3 col-12">
+      <label for="phonenumber" class="form-label">Status</label>
+      <input
+        type="text"
+        id="status"
+        name="status"
+        class="form-control"
+        [(ngModel)]="vehicle.status"
+        required
+      />
+    </div>
 
-<!-- vehicleNo?: number;
-  status?: string;
-  model?: string;
-  pricePerKm?: number;
-  seater?: number;
-  category?: string;
-  driverName?: string;
-  driverNumber?: number;  -->
+    <div class="mb-3 text-white p-3 col-12">
+      <label for="source" class="form-label">Model</label>
+      <input
+        type="text"
+        id="model"
+        name="model"
+        class="form-control"
+        [(ngModel)]="vehicle.model"
+        required
+      />
+    </div>
+    <div class="mb-3 text-white p-3 col-12">
+      <label for="destination" class="form-label">Seater</label>
+      <input
+        type="text"
+        id="seater"
+        name="seater"
+        class="form-control"
+        [(ngModel)]="vehicle.seater"
+        required
+      />
+    </div>
+    <div class="mb-3 text-white p-3 col-12">
+      <label for="date" class="form-label">Category</label>
+      <input
+        id="category"
+        name="category"
+        class="form-control"
+        [(ngModel)]="vehicle.category"
+        required
+      />
+    </div>
+
+    <button
+      type="submit"
+      class="btn btn-light m-2"
+      [class.btn-warning]="editing"
+    >
+      {{ editing ? "Save" : "Create" }}
+    </button>
+    <button class="btn btn-danger" routerLink="/admin/main/vehicles">
+      Cancel
+    </button>
+  </form>
+</div>

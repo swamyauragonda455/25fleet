@@ -5,17 +5,19 @@ const PASSWORD = "secret";
 const APP_SECRET = "myappsecret";
 
 const mappings = {
-  get: [
+  /* get: [
     "/http://localhost:3500/vehicles",
-    "/http://localhost:3500/users",
-    "/http://localhost:3500/Bookings",
+    "http://localhost:3500/users",
+    "http://localhost:3500/Bookings",
   ],
   post: [
-    "/http://localhost:3500/vehicles",
+    "http://localhost:3500/vehicles",
     "/products",
     "/api/categories",
     "/categories",
-  ],
+  ], */
+  get: ["/api/vehicles", "api/users", "api/Bookings"],
+  post: ["api/vehicles", "/api/categories", "/categories"],
 };
 
 function requiresAuth(method, url) {
@@ -77,27 +79,19 @@ module.exports = async function (req, res, next) {
   }
 
   // AUTHENTICATION FOR PROTECTED ROUTES
-  if (requiresAuth(req.method, req.url)) {
+  else if (requiresAuth(req.method, req.url)) {
     let token = req.headers["authorization"] || "";
-
-    if (token.startsWith("Bearer ")) {
-      token = token.slice(7);
+    if (token.startsWith("Bearer<")) {
+      token = token.substring(7, token.length - 1);
       try {
         jwt.verify(token, APP_SECRET);
         next();
         return;
-      } catch (err) {
-        res.statusCode = 401;
-        res.end();
-        return;
-      }
+      } catch (err) {}
     }
-
     res.statusCode = 401;
     res.end();
     return;
   }
-
-  // ALLOW OTHER ROUTES
   next();
 };

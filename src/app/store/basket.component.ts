@@ -1,4 +1,5 @@
-import { Vehicle } from './../model/vehicle.model';
+import { ConnectionService } from './../model/connection.service';
+
 import { Component } from '@angular/core';
 import { Booking } from '../model/booking.model';
 import { BookingRepository } from '../model/booking.repository';
@@ -9,14 +10,20 @@ import { Router } from '@angular/router';
   templateUrl: 'basket.component.html',
 })
 export class BasketComponent {
+  public connected: boolean = true;
   public basket: Booking = new Booking();
   errorMessage: string | undefined = undefined;
   bookingMessage: string | undefined = undefined;
 
   constructor(
     private bookingRepository: BookingRepository,
-    private router: Router
+    private router: Router,
+    private connection: ConnectionService
   ) {
+    this.connected = this.connection.connected;
+
+    connection.Changes.subscribe((state) => (this.connected = state));
+    console.log(this.connected);
     const nav = this.router.getCurrentNavigation();
     this.basket = nav?.extras.state?.['vehicle'];
   }

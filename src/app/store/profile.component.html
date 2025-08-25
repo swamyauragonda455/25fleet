@@ -1,0 +1,29 @@
+<div class="row mt-3">
+  <div class="col-6">
+    <div class="d-flex justify-content-centre">
+      <button
+        routerLink="/profile/showbooking"
+        class="btn btn-dark text-white m-2 w-auto"
+      >
+        Bookings
+      </button>
+      <button routerLink="/profile" class="btn btn-dark text-white m-2 w-auto">
+        Settings
+      </button>
+      <button
+        routerLink="/profile/edituser"
+        class="btn btn-dark text-white m-2 w-auto"
+      >
+        Edit Details
+      </button>
+      <button routerLink="/" class="btn btn-danger text-white m-2 w-auto">
+        Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- Router Outlet -->
+</div>
+<div class="col">
+  <router-outlet></router-outlet>
+</div>

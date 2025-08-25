@@ -1,25 +1,58 @@
-<div class="container mt-4">
-  <div *ngFor="let b of getBooking()" class="card mb-3">
-    <h5 class="card-title m-1">Driver: {{ b.driverName }}</h5>
-    <div *ngFor="let v of b.order_vehicle">
-      <p class="m-1">vehicle No: {{ v.vehicleNo }}</p>
-    </div>
-    <div>
-      <button
-        class="btn btn-success me-2 m-1 p-1"
-        (click)="confirmBooking(b)"
-        [disabled]="b.BookingStatus"
-      >
-        Confirm Booking
-      </button>
+<!---->
 
-      <button
-        class="btn btn-danger m-1 p-1"
-        (click)="delete(b.Id)"
-        [disabled]="b.BookingStatus"
-      >
-        Cancel Booking
-      </button>
+<div class="container my-5">
+  <div class="card shadow-sm">
+    <div class="card-body bg-dark text-white" *ngFor="let b of getBooking()">
+      <p>
+        <strong>Driver Name:</strong>
+        {{ b.driverName }}
+      </p>
+      <p>
+        <strong>Mobile Number:</strong>
+        {{ b.driverPhone }}
+      </p>
+      <p>
+        <strong>Source:</strong>
+        {{ b.src }}
+      </p>
+      <p>
+        <strong>Destination:</strong>
+        {{ b.dest }}
+      </p>
+      <p>
+        <strong>Date:</strong>
+        {{ b.date }}
+      </p>
+      <p>
+        <strong>Purpose:</strong>
+        {{ b.purpose }}
+      </p>
+
+      <hr />
+      <h6>Vehicle Details:</h6>
+      <div *ngFor="let v of b.order_vehicle" class="border p-3 mb-2">
+        <p><strong>Vehicle No:</strong> {{ v.vehicleNo }}</p>
+        <p><strong>Status:</strong> {{ v.status }}</p>
+        <p><strong>Seater:</strong> {{ v.seater }}</p>
+        <p><strong>Category:</strong> {{ v.category }}</p>
+      </div>
+      <div>
+        <button
+          class="btn btn-success me-2 m-1 p-1"
+          (click)="confirmBooking(b)"
+          [disabled]="b.BookingStatus"
+        >
+          Confirm Booking
+        </button>
+
+        <button
+          class="btn btn-danger m-1 p-1"
+          (click)="delete(b.Id)"
+          [disabled]="b.BookingStatus"
+        >
+          Cancel Booking
+        </button>
+      </div>
     </div>
   </div>
 </div>
